@@ -22,7 +22,12 @@ cd .build
 
 meson setup .. \
   --cross-file $ROOT_DIR/libmpv/arm64-crossfile.ini \
-  --prefix=$DEST
+  --prefix=$DEST \
+  -Dtests=disabled \
+  -Dbrotli=disabled \
+  -Dbzip2=disabled \
+  -Dharfbuzz=disabled \
+  -Dpng=disabled
 ninja -j$CORES
 ninja install
 

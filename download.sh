@@ -18,5 +18,4 @@ else
   exit 1
 fi
 
-./download/download-ohos-rs.sh
 ./download/download-deps.sh

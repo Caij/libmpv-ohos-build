@@ -25,16 +25,33 @@ meson setup .. \
   --prefix=$DEST/mpv \
   --default-library shared \
   --strip \
-  -Dopensles=disabled \
-  -Dohos=enabled \
-  -Degl-ohos=enabled \
-  -Dvulkan=enabled \
-  -Dshaderc=enabled \
-  -Dlua=enabled \
-  -Dgpl=false \
-  -Dbuild-date=false \
+  -Dlibmpv=true \
   -Dcplayer=false \
-  -Dmanpage-build=disabled
+  -Dmanpage-build=disabled \
+  -Dbuild-date=false \
+  -Dgpl=false \
+  -Dohos=enabled \
+  -Dopensles=disabled \
+  -Dgl=disabled \
+  -Dplain-gl=disabled \
+  -Degl=disabled \
+  -Degl-ohos=disabled \
+  -Dvulkan=disabled \
+  -Dshaderc=disabled \
+  -Dlcms2=disabled \
+  -Dlua=disabled \
+  -Diconv=disabled \
+  -Djavascript=disabled \
+  -Djpeg=disabled \
+  -Dlibarchive=disabled \
+  -Dlibavdevice=disabled \
+  -Dlibbluray=disabled \
+  -Ddvdnav=disabled \
+  -Dcdda=disabled \
+  -Duchardet=disabled \
+  -Dzimg=disabled \
+  -Dvapoursynth=disabled \
+  -Drubberband=disabled
 ninja -j$CORES
 ninja install
 

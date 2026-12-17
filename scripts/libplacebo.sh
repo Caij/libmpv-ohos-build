@@ -23,12 +23,18 @@ cd .build
 meson setup .. \
   --cross-file $ROOT_DIR/libmpv/arm64-crossfile.ini \
   --prefix=$DEST \
-  -Ddovi=enabled \
-  -Dlcms=enabled \
-  -Dshaderc=enabled \
-  -Dvulkan=enabled \
-  -Dopengl=enabled \
-  -Ddemos=false
+  -Ddovi=disabled \
+  -Dlibdovi=disabled \
+  -Dlcms=disabled \
+  -Dshaderc=disabled \
+  -Dglslang=disabled \
+  -Dvulkan=disabled \
+  -Dopengl=disabled \
+  -Dd3d11=disabled \
+  -Dunwind=disabled \
+  -Ddemos=false \
+  -Dtests=false \
+  -Dbench=false
 ninja -j$CORES
 ninja install
 

@@ -28,5 +28,5 @@ export OBJDUMP=$OHOS_NDK_HOME/native/llvm/bin/llvm-objdump
 export OBJCOPY=$OHOS_NDK_HOME/native/llvm/bin/llvm-objcopy
 export NM=$OHOS_NDK_HOME/native/llvm/bin/llvm-nm
 export AR=$OHOS_NDK_HOME/native/llvm/bin/llvm-ar
-export CFLAGS='-fPIC -D__MUSL__=1'
-export CXXFLAGS='-fPIC -D__MUSL__=1'
+export CFLAGS='-fPIC -D__MUSL__=1 -Os -ffunction-sections -fdata-sections'
+export CXXFLAGS='-fPIC -D__MUSL__=1 -Os -ffunction-sections -fdata-sections'

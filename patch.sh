@@ -12,8 +12,12 @@ for dep_path in "${PATCHES[@]}"; do
     pushd ./libmpv/$dep
     echo "Patching $dep..."
     for patch in "${patches[@]}"; do
-      echo "Applying $patch..."
-      git apply "$ROOT/$patch"
+      if git apply --reverse --check "$ROOT/$patch" 2>/dev/null; then
+        echo "Skipping already applied $patch..."
+      else
+        echo "Applying $patch..."
+        git apply "$ROOT/$patch"
+      fi
     done
     popd
   fi

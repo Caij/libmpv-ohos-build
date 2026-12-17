@@ -27,7 +27,9 @@ meson setup .. \
   -Dcompare=disabled \
   -Dprofile=disabled \
   -Dfuzz=disabled \
-  -Dfontconfig=enabled
+  -Dfontconfig=disabled \
+  -Dlibunibreak=disabled \
+  -Drequire-system-font-provider=false
 ninja -j$CORES
 ninja install
 

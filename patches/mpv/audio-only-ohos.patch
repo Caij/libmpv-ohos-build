@@ -1,0 +1,36 @@
+diff --git a/meson.build b/meson.build
+index 0000000..1111111 100644
+--- a/meson.build
++++ b/meson.build
+@@ -479,15 +479,7 @@ endif
+ 
+ features += {'ohos': get_option('ohos').enabled()}
+ if features['ohos']
+-    dependencies += [cc.find_library('ohaudio'),
+-                     cc.find_library('native_media_codecbase'),
+-                     cc.find_library('native_media_core'),
+-                     cc.find_library('native_media_vdec'),
+-                     cc.find_library('native_buffer'),
+-                     cc.find_library('native_image'),
+-                     cc.find_library('native_window')]
+-    sources += files('audio/out/ao_ohaudio.c',
+-                     'video/out/ohos_common.c',
+-                     'video/out/hwdec/hwdec_ohcodec.c')
++    dependencies += [cc.find_library('ohaudio')]
++    sources += files('audio/out/ao_ohaudio.c')
+ endif
+ 
+diff --git a/video/out/gpu/hwdec.c b/video/out/gpu/hwdec.c
+index 0000000..1111111 100644
+--- a/video/out/gpu/hwdec.c
++++ b/video/out/gpu/hwdec.c
+@@ -77,9 +77,6 @@ const struct ra_hwdec_driver *const ra_hwdec_drivers[] = {
+ #if HAVE_ANDROID_MEDIA_NDK
+     &ra_hwdec_aimagereader,
+ #endif
+-#if HAVE_OHOS
+-    &ra_hwdec_ohcodec,
+-#endif
+ #if HAVE_VULKAN
+     &ra_hwdec_vulkan,
+ #endif
